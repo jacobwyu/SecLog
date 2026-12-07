@@ -1,16 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { site } from '../../site.config';
-import { collectTags, getPosts, withBase, type Post } from '../utils/posts';
+import { formatDate, getPosts, withBase } from '../utils/posts';
 
 const posts = await getPosts();
-const tags = collectTags(posts);
 const latest = posts.slice(0, 6);
-const categoryOf = (post: Post) => {
-  const title = post.data.title.replace(/\s+/g, '');
-  return post.data.tags.find((tag) => !title.includes(tag.replace(/\s+/g, ''))) ?? 'NOTE';
-};
 ---
 
 <BaseLayout>
@@ -24,8 +18,6 @@ const categoryOf = (post: Post) => {
       <h2>Table of Contents</h2>
       <ul class="section-list">
         <li><a href={withBase('/archive/')}>All articles</a> — 共 {posts.length} 篇</li>
-        <li><a href={withBase('/tags/')}>Topics</a> — {tags.length} 个标签</li>
-        <li><a href={withBase('/about/')}>About this site</a> — 作者、技术栈与免责声明</li>
         <li><a href={withBase('/rss.xml')}>RSS feed</a> — 用阅读器订阅</li>
       </ul>
 
@@ -46,25 +38,11 @@ const categoryOf = (post: Post) => {
       <div class="latest">
         {latest.map((post) => (
           <p>
-            <span class="cat">{categoryOf(post)}</span>:
+            <span class="cat">{formatDate(post.data.date)}</span>:
             <a href={withBase(`/posts/${post.id}/`)}>{post.data.title}</a>
           </p>
         ))}
       </div>
-
-      <h2>About</h2>
-      <p class="side-note">
-        作者 {site.author.name}。{site.author.bio}
-      </p>
-      <p class="side-note">
-        本站是纯静态页面，不使用 Cookie，也没有 JavaScript 追踪。代码在
-        <a href={site.socials[0]?.href ?? 'https://github.com/'} target="_blank" rel="noopener noreferrer">GitHub</a>
-        上开源。
-      </p>
-      <p class="side-note">
-        <a href={withBase('/rss.xml')}>RSS</a> ·
-        <a href={withBase('/about/')}>More about this site</a>
-      </p>
     </aside>
   </div>
 </BaseLayout>

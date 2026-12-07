@@ -77,19 +77,7 @@ const updated = new Date().toISOString().slice(0, 10);
           <span class="sep" aria-hidden="true">|</span>
           <a href={withBase('/archive/')}>Archive</a>
           <span class="sep" aria-hidden="true">|</span>
-          <a href={withBase('/tags/')}>Topics</a>
-          <span class="sep" aria-hidden="true">|</span>
-          <a href={withBase('/about/')}>About</a>
-          <span class="sep" aria-hidden="true">|</span>
           <a href={withBase('/rss.xml')}>RSS</a>
-          {site.socials
-            .filter((item) => item.label !== 'RSS')
-            .map((item) => (
-              <>
-                <span class="sep" aria-hidden="true">|</span>
-                <a href={item.href} rel="noopener noreferrer">{item.label}</a>
-              </>
-            ))}
         </p>
         <p>本站不使用 Cookie、不做访问统计、没有广告。Period.</p>
         <p>

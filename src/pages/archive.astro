@@ -21,9 +21,6 @@ const groups = groupByYear(posts);
             <li>
               <span class="date">{formatDate(post.data.date).slice(5)}</span>
               <a href={postPath(post)}>{post.data.title}</a>
-              {post.data.tags.length > 0 && (
-                <span class="tags">— {post.data.tags.join(', ')}</span>
-              )}
             </li>
           ))}
         </ul>

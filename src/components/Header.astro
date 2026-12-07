@@ -19,16 +19,14 @@ const links = site.nav.map((item) => ({
 ---
 
 <header class="masthead">
-  <h1 class="site-title">
-    <a href={withBase('/')}>{site.title}</a>
-  </h1>
+  <h1 class="site-title">{site.title}</h1>
   <p class="site-tagline">{site.tagline}</p>
 
   <img
     class="site-portrait"
     src={withBase('/portrait.jpg')}
-    width="150"
-    height="150"
+    width="110"
+    height="110"
     alt={`${site.author.name} 的照片`}
   />
 

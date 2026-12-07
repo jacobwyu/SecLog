@@ -17,11 +17,6 @@ export function postPath(post: Post): string {
   return withBase(`/posts/${post.id}/`);
 }
 
-/** 标签页地址（中文标签会被百分号编码） */
-export function tagPath(tag: string): string {
-  return withBase(`/tags/${encodeURIComponent(tag)}/`);
-}
-
 /** 是否可以在当前环境展示（草稿只在 dev 模式可见） */
 export function isVisible(post: Post): boolean {
   return !post.data.draft || import.meta.env.DEV;
@@ -50,19 +45,6 @@ export function groupByYear(posts: Post[]): { year: number; posts: Post[] }[] {
     .map(([year, list]) => ({ year, posts: list }));
 }
 
-/** 统计标签及文章数，按数量倒序 */
-export function collectTags(posts: Post[]): { name: string; count: number }[] {
-  const map = new Map<string, number>();
-  for (const post of posts) {
-    for (const tag of post.data.tags) {
-      map.set(tag, (map.get(tag) ?? 0) + 1);
-    }
-  }
-  return [...map.entries()]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'));
-}
-
 /** 中英混排的字数统计 + 预计阅读时长 */
 export function readingStats(body = ''): { words: number; minutes: number } {
   const text = body
@@ -78,9 +60,4 @@ export function readingStats(body = ''): { words: number; minutes: number } {
 /** 格式化为 2026-11-28 这种稳定的日期字符串 */
 export function formatDate(date: Date): string {
   return date.toISOString().slice(0, 10);
-}
-
-/** 排序用的短日期：11-28 */
-export function shortDate(date: Date): string {
-  return formatDate(date).slice(5);
 }

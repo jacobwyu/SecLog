@@ -12,8 +12,6 @@ const posts = defineCollection({
     date: z.coerce.date(),
     /** 最后更新日期，可选 */
     updated: z.coerce.date().optional(),
-    /** 标签，用于归档与检索 */
-    tags: z.array(z.string()).default([]),
     /** 草稿：仅在本地开发时可见，不会进入构建产物 */
     draft: z.boolean().default(false),
     /** 是否置顶显示在首页 */

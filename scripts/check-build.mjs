@@ -22,8 +22,9 @@ const ids = [...post.matchAll(/<h[23][^>]*id="([^"]+)"/g)].map((m) => m[1]);
 check('标题有 id', ids.length >= 4, ids.join(' | '));
 check('中文锚点', ids.some((id) => /[\u4e00-\u9fa5]/.test(id)), ids[0] ?? '');
 
-const tags = read('tags/index.html');
-check('标签页', tags.includes('漏洞原理') && tags.includes('(2)'));
+const tags = read('index.html');
+check('已移除标签入口', !tags.includes('/tags/'));
+check('已移除关于入口', !tags.includes('/about/'));
 
 const rss = read('rss.xml');
 check('RSS 有文章', (rss.match(/<item>/g) ?? []).length === 3);

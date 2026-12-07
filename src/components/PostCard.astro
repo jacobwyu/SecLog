@@ -1,6 +1,6 @@
 ---
 import type { Post } from '../utils/posts';
-import { formatDate, postPath, readingStats, tagPath } from '../utils/posts';
+import { formatDate, postPath, readingStats } from '../utils/posts';
 
 interface Props {
   post: Post;
@@ -18,16 +18,5 @@ const { minutes } = readingStats(post.body);
 
   <p class="post-desc">{post.data.description}</p>
 
-  <p class="post-meta">
-    {post.data.tags.length > 0 && (
-      <span>
-        标签：
-        {post.data.tags.map((tag, index) => (
-          <>{index > 0 && ' '}<a class="tag" href={tagPath(tag)}>{tag}</a></>
-        ))}
-        {' · '}
-      </span>
-    )}
-    {minutes} 分钟
-  </p>
+  <p class="post-meta">{minutes} 分钟</p>
 </article>

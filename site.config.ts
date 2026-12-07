@@ -1,15 +1,14 @@
 /**
- * 站点配置：改这里就能改掉全站的标题、作者、域名、导航和社交链接。
+ * 站点配置：改这里就能改掉全站的标题、作者、域名和导航。
  * 部署前务必把 url 改成你自己的域名（影响 RSS、sitemap、分享卡片等）。
  */
 export const site = {
   /** 站点名，显示在浏览器标题、页头和页脚 */
   title: 'SecLog',
   /** 站点副标题 / Slogan */
-  tagline: 'A Web Security Notebook · 漏洞原理、复现与防御',
+  tagline: "jacob's security blog",
   /** 站点描述，用于 SEO 与 RSS */
-  description:
-    'Web 安全学习笔记：漏洞原理、复现过程、代码审计与防御思路。记录每一次从现象到根因的推演。',
+  description: 'all about web security',
   /** 作者信息 */
   author: {
     name: 'Jacob',
@@ -27,13 +26,6 @@ export const site = {
   nav: [
     { label: 'Articles', href: '/' },
     { label: 'Archive', href: '/archive/' },
-    { label: 'Topics', href: '/tags/' },
-    { label: 'About', href: '/about/' },
-  ],
-  /** 社交链接，不需要的删掉即可 */
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'RSS', href: '/rss.xml' },
   ],
   /** 文章底部版权声明 */
   license: 'CC BY-NC-SA 4.0',

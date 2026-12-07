@@ -6,7 +6,6 @@ import {
   formatDate,
   postPath,
   readingStats,
-  tagPath,
   withBase,
   type Post,
 } from '../utils/posts';
@@ -37,7 +36,6 @@ const jsonLd = {
   publisher: { '@type': 'Organization', name: site.title },
   mainEntityOfPage: canonical,
   image: new URL(withBase('/og.png'), Astro.site ?? Astro.url).href,
-  keywords: post.data.tags.join(', '),
 };
 ---
 
@@ -48,12 +46,6 @@ const jsonLd = {
     <div class="article-main">
       <p class="crumb">
         <a href={withBase('/')}>← Articles</a>
-        {post.data.tags.length > 0 && (
-          <>
-            {' / '}
-            <a href={tagPath(post.data.tags[0])}>{post.data.tags[0]}</a>
-          </>
-        )}
       </p>
 
       <h1 class="post-title">{post.data.title}</h1>
@@ -64,15 +56,6 @@ const jsonLd = {
         {' | '}Words: {words}
         {updated && <> {' | '}Revised: {updated}</>}
       </p>
-
-      {post.data.tags.length > 0 && (
-        <p class="post-tags">
-          Tags:
-          {post.data.tags.map((tag, index) => (
-            <>{index > 0 && ', '}<a class="tag" href={tagPath(tag)}>{tag}</a></>
-          ))}
-        </p>
-      )}
 
       <hr />
 

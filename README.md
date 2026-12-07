@@ -4,7 +4,7 @@
 
 - **技术栈**：Astro 5 + Markdown + 原生 CSS，零前端框架
 - **风格**：1990s-2000s 美式个人知识库排版——深棕纸纹、Times/宋体正文、蓝色下划线链接、细横线、右侧 Latest 栏
-- **已包含**：文章列表、文章详情、标签、归档、关于、404、RSS、sitemap、站内搜索、文章目录、代码复制
+- **已包含**：文章列表、文章详情、归档、404、RSS、sitemap、站内搜索、文章目录、代码复制
 - **构建产物**：`dist/` 目录下的纯静态文件，可部署到任意静态托管
 
 ## 预览
@@ -41,16 +41,16 @@ pnpm dev
 
 ```
 mysite/
-├─ site.config.ts            # 站点名、作者、域名、导航、社交链接（先改这里）
+├─ site.config.ts            # 站点名、作者、域名、导航（先改这里）
 ├─ astro.config.mjs          # 构建配置（一般不用动）
 ├─ src/
 │  ├─ content/posts/         # ★ 文章目录，一个 .md 就是一篇
 │  ├─ content.config.ts      # 文章 frontmatter 的字段校验
 │  ├─ layouts/               # 页面骨架
 │  ├─ components/            # 页头、文章条目、搜索框
-│  ├─ pages/                 # 路由：首页、文章、标签、归档、关于、404
+│  ├─ pages/                 # 路由：首页、文章、归档、404
 │  ├─ styles/global.css      # 全站样式与配色变量
-│  └─ utils/posts.ts         # 排序、阅读时长、标签统计
+│  └─ utils/posts.ts         # 排序、阅读时长、日期格式化
 ├─ public/                   # 原样拷贝的静态资源（favicon、og.png、图片）
 ├─ scripts/
 │  ├─ new-post.mjs           # 新建文章脚手架
@@ -66,14 +66,14 @@ mysite/
 ```ts
 export const site = {
   title: 'SecLog',                 // 站点名
-  tagline: '一个 Web 安全研究者的笔记与复盘',
-  description: '...',              // SEO / RSS 描述
-  author: { name: '你的名字', bio: '...' },
+  tagline: "jacob's security blog",
+  description: 'all about web security', // SEO / RSS 描述
+  author: { name: 'Jacob', bio: '...' },
   url: 'https://你的域名.com',      // 部署前必改，影响 RSS、sitemap、分享卡片
   base: '/',                       // 部署到子路径时改成 '/blog'
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/你的用户名' },
-    { label: 'RSS', href: '/rss.xml' },
+  nav: [
+    { label: 'Articles', href: '/' },
+    { label: 'Archive', href: '/archive/' },
   ],
 };
 ```
@@ -83,7 +83,6 @@ export const site = {
 | 想改什么 | 改哪里 |
 | --- | --- |
 | 首页大标题、介绍文案 | `src/pages/index.astro` |
-| 关于页 | `src/pages/about.astro` |
 | 配色、字号、间距 | `src/styles/global.css` 顶部的 `:root` 变量 |
 | 分享图 | 替换 `public/og.png`（1200×630） |
 | 页头头像 | 替换 `public/portrait.jpg`（正方形） |
@@ -114,9 +113,8 @@ title: "文章标题"                # 必填
 description: "一句话摘要"         # 必填，用于列表、SEO、RSS
 date: 2026-12-07                 # 必填，格式 YYYY-MM-DD
 updated: 2026-12-10              # 可选，显示“更新于”
-tags: ["SQL注入", "漏洞原理"]     # 可选
 draft: true                      # 可选，草稿只在 pnpm dev 时可见
-featured: true                   # 可选，列表中加 ★
+featured: true                   # 可选，列表中加 NEW
 ---
 ```
 
@@ -241,9 +239,6 @@ pnpm 11 要求 Node 22+。如果只能用 Node 18/20，请改用 pnpm 10（`npm 
 
 **Q：构建时报 `EPERM` / `net use` 失败？**
 这是当前沙箱环境限制 Vite 探测网络盘导致的，只影响本机受限环境；正常 Windows 桌面不会出现。必要时在终端里先执行 `set ASTRO_TELEMETRY_DISABLED=1`（避免 Astro 往 `%APPDATA%` 写遥测配置）。
-
-**Q：中文标签的 URL 很长？**
-浏览器会自动百分号编码，功能正常。想用英文 slug 可以自己维护一份标签映射，或直接把标签写成英文。
 
 **Q：搜索为什么搜不到刚写的文章？**
 搜索索引在构建时生成（`/search.json`），开发模式下刷新即可，部署后需要重新构建。

@@ -2,7 +2,6 @@
 title: "SQL 注入：从判断注入点到时间盲注"
 description: "以 MySQL 为例，把 SQL 注入的三种回显形态串起来：联合查询、报错注入、布尔与时间盲注，以及预编译为什么不是万能药。"
 date: 2026-11-28
-tags: ["SQL注入", "漏洞原理", "Web安全"]
 featured: true
 ---
 

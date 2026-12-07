@@ -35,7 +35,7 @@ for y in range(0, H, 36):
 draw.text((W // 2, 58), "SecLog", font=ImageFont.truetype(FONT_SANS_ITALIC, 58), fill=TITLE, anchor="ma")
 draw.text(
     (W // 2, 132),
-    "A Web Security Notebook",
+    "jacob's security blog",
     font=ImageFont.truetype(FONT_SERIF_REG, 24),
     fill=INK,
     anchor="ma",
