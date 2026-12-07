@@ -1,5 +1,7 @@
 # SecLog · Web 安全博客
 
+**线上地址**：<https://jacobwyu.github.io/SecLog/>
+
 一个可以直接使用的个人安全博客：Markdown 写文章，构建成纯静态 HTML，免费托管，不需要服务器和数据库。
 
 - **技术栈**：Astro 5 + Markdown + 原生 CSS，零前端框架
@@ -69,8 +71,8 @@ export const site = {
   tagline: "jacob's security blog",
   description: 'all about web security', // SEO / 搜索描述
   author: { name: 'Jacob', bio: '...' },
-  url: 'https://你的域名.com',      // 部署前必改，影响 sitemap、分享卡片、规范链接
-  base: '/',                       // 部署到子路径时改成 '/blog'
+  url: 'https://jacobwyu.github.io', // 部署前必改，影响 sitemap、分享卡片、规范链接
+  base: '/SecLog',                  // 项目站点路径；绑定独立域名后改回 '/'
   nav: [
     { label: 'Articles', href: '/' },
     { label: 'Archive', href: '/archive/' },
