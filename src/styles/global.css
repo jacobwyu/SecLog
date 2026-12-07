@@ -184,8 +184,8 @@ small,
 
 .site-portrait {
   display: block;
-  width: 110px;
-  height: 110px;
+  width: 96px;
+  height: 96px;
   margin: 0 auto 10px;
   padding: 2px;
   border: 1px solid var(--paper-border);
@@ -870,8 +870,8 @@ body:has(.search-dialog[open])::after {
   }
 
   .site-portrait {
-    width: 96px;
-    height: 96px;
+    width: 84px;
+    height: 84px;
   }
 
   .home-grid,
