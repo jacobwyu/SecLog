@@ -1,0 +1,38 @@
+---
+import type { Post } from '../utils/posts';
+import { formatDate, postPath, readingStats, tagPath } from '../utils/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const iso = formatDate(post.data.date);
+const { minutes } = readingStats(post.body);
+---
+
+<article class="post-row">
+  <div class="post-row__grid">
+    <time class="post-row__date" datetime={iso}>{iso}</time>
+
+    <div class="post-row__main">
+      <h3 class="post-row__title">
+        {post.data.featured && <span class="pin" aria-label="置顶">★</span>}
+        <a class="post-row__title-link" href={postPath(post)}>{post.data.title}</a>
+      </h3>
+      <p class="post-row__desc">{post.data.description}</p>
+      <div class="post-row__meta">
+        {post.data.tags.length > 0 && (
+          <ul class="tags">
+            {post.data.tags.map((tag) => (
+              <li><a class="tag" href={tagPath(tag)}>{tag}</a></li>
+            ))}
+          </ul>
+        )}
+        <span class="reading-time">{minutes} 分钟</span>
+      </div>
+    </div>
+
+    <span class="post-row__arrow" aria-hidden="true">→</span>
+  </div>
+</article>

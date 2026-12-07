@@ -1,0 +1,5 @@
+# pnpm 11 起，构建脚本白名单只能写在这里（package.json 的 pnpm 字段已不再读取）。
+# esbuild 需要执行安装脚本；sharp 仅用于 Astro 图片优化，本站未使用，显式拒绝。
+allowBuilds:
+  esbuild: true
+  sharp: false

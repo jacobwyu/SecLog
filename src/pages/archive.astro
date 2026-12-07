@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getPosts, groupByYear, postPath } from '../utils/posts';
+
+const posts = await getPosts();
+const groups = groupByYear(posts);
+---
+
+<BaseLayout title="归档" description="按年份浏览全部文章。">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">ARCHIVE</p>
+      <h1 class="page-title">全部文章</h1>
+      <p class="page-desc">按年份整理，共 {posts.length} 篇。像翻旧笔记一样，看看问题是怎么一步步想清楚的。</p>
+    </header>
+
+    {groups.length > 0 ? (
+      groups.map((group) => (
+        <section class="year-group" aria-label={`${group.year} 年`}>
+          <h2 class="year-group__label">{group.year}</h2>
+          {group.posts.map((post) => (
+            <a class="archive-row" href={postPath(post)}>
+              <time class="archive-row__date" datetime={formatDate(post.data.date)}>
+                {formatDate(post.data.date).slice(5)}
+              </time>
+              <span class="archive-row__title">{post.data.title}</span>
+              <span class="archive-row__tags">{post.data.tags.join(' · ')}</span>
+            </a>
+          ))}
+        </section>
+      ))
+    ) : (
+      <p class="empty">还没有文章。</p>
+    )}
+  </div>
+</BaseLayout>
