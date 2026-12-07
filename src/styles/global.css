@@ -189,7 +189,9 @@ small,
   margin: 0 auto 10px;
   padding: 2px;
   border: 1px solid var(--paper-border);
+  border-radius: 50%;
   background: var(--bg-soft);
+  object-fit: cover;
 }
 
 .topnav {
