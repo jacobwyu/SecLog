@@ -3,3 +3,9 @@
 allowBuilds:
   esbuild: true
   sharp: false
+
+# 使用扁平 node_modules，避免 Windows 上没有开发者模式时软链接失败。
+nodeLinker: hoisted
+
+# 运行脚本前不自动安装依赖；依赖有变化时手动 pnpm install。
+verifyDepsBeforeRun: false
