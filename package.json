@@ -17,7 +17,6 @@
     "new": "node scripts/new-post.mjs"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^5.18.2"
   },

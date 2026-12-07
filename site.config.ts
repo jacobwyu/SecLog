@@ -1,13 +1,13 @@
 /**
  * 站点配置：改这里就能改掉全站的标题、作者、域名和导航。
- * 部署前务必把 url 改成你自己的域名（影响 RSS、sitemap、分享卡片等）。
+ * 部署前务必把 url 改成你自己的域名（影响 sitemap、分享卡片、规范链接等）。
  */
 export const site = {
   /** 站点名，显示在浏览器标题、页头和页脚 */
   title: 'SecLog',
   /** 站点副标题 / Slogan */
   tagline: "jacob's security blog",
-  /** 站点描述，用于 SEO 与 RSS */
+  /** 站点描述，用于 SEO 与分享卡片 */
   description: 'all about web security',
   /** 作者信息 */
   author: {

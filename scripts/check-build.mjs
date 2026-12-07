@@ -26,9 +26,8 @@ const tags = read('index.html');
 check('已移除标签入口', !tags.includes('/tags/'));
 check('已移除关于入口', !tags.includes('/about/'));
 
-const rss = read('rss.xml');
-check('RSS 有文章', (rss.match(/<item>/g) ?? []).length === 3);
-check('RSS 绝对链接', rss.includes('https://seclog.example.com/posts/'));
+const rssRemoved = !existsSync(join(dist, 'rss.xml'));
+check('已移除 RSS', rssRemoved);
 
 const search = JSON.parse(read('search.json'));
 check('搜索索引条目', search.length === 3 && search[0].url.startsWith('/posts/'));

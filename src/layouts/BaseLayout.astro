@@ -54,7 +54,6 @@ const updated = new Date().toISOString().slice(0, 10);
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS`} href={withBase('/rss.xml')} />
 
     <slot name="head" />
   </head>
@@ -76,8 +75,6 @@ const updated = new Date().toISOString().slice(0, 10);
           <a href={withBase('/')}>Articles</a>
           <span class="sep" aria-hidden="true">|</span>
           <a href={withBase('/archive/')}>Archive</a>
-          <span class="sep" aria-hidden="true">|</span>
-          <a href={withBase('/rss.xml')}>RSS</a>
         </p>
         <p>本站不使用 Cookie、不做访问统计、没有广告。Period.</p>
         <p>
