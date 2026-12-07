@@ -11,15 +11,14 @@ const sourcePosts = existsSync('src/content/posts')
   ? readdirSync('src/content/posts').filter((file) => file.endsWith('.md')).sort()
   : [];
 
-const search = JSON.parse(read('search.json'));
 const index = read('index.html');
 
 check('首页标题', index.includes('Table of Contents'));
 check('首页 Latest', index.includes('Latest'));
-check('搜索索引条目', search.length === sourcePosts.length, `${search.length} 条 / ${sourcePosts.length} 篇`);
 check('已移除标签入口', !index.includes('/tags/'));
 check('已移除关于入口', !index.includes('/about/'));
 check('已移除 RSS', !existsSync(join(dist, 'rss.xml')));
+check('已移除搜索', !existsSync(join(dist, 'search.json')) && !index.includes('data-search-open'));
 
 const archive = read('archive/index.html');
 check('删除文章后归档不报错', sourcePosts.length > 0 || archive.includes('还没有文章'));
@@ -43,8 +42,8 @@ if (sourcePosts.length > 0) {
     check('标题有 id', ids.length >= 2, ids.join(' | '));
     check('中文锚点', ids.some((id) => /[\u4e00-\u9fa5]/.test(id)), ids[0] ?? '');
 
-    const entry = search.find((item) => item.url.includes(`/posts/${slug}/`));
-    check('首页显示最新文章', !entry || index.includes(entry.title));
+    const title = (post.match(/<h1 class="post-title">([^<]+)<\/h1>/) ?? [])[1] ?? '';
+    check('首页显示最新文章', !title || index.includes(title));
     check('sitemap 收录文章', read('sitemap-0.xml').includes(`/posts/${slug}/`));
   }
 } else {

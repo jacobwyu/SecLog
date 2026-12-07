@@ -6,7 +6,7 @@ const posts = defineCollection({
   schema: z.object({
     /** 文章标题 */
     title: z.string(),
-    /** 摘要，用于列表、SEO 和搜索 */
+    /** 摘要，用于列表和 SEO */
     description: z.string(),
     /** 发布日期，格式 2026-11-28 */
     date: z.coerce.date(),

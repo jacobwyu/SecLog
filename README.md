@@ -8,7 +8,7 @@
 
 - **技术栈**：Astro 5 + Markdown + 原生 CSS，零前端框架
 - **风格**：1990s-2000s 美式个人知识库排版——深棕底色、Times/宋体正文、蓝色下划线链接、细横线、右侧 Latest 栏
-- **已包含**：文章列表、文章详情、归档、404、sitemap、站内搜索、文章目录、代码复制
+- **已包含**：文章列表、文章详情、归档、404、sitemap、文章目录、代码复制
 - **构建产物**：`dist/` 目录下的纯静态文件，可部署到任意静态托管
 
 ## 预览
@@ -51,7 +51,7 @@ mysite/
 │  ├─ content/posts/         # ★ 文章目录，一个 .md 就是一篇
 │  ├─ content.config.ts      # 文章 frontmatter 的字段校验
 │  ├─ layouts/               # 页面骨架
-│  ├─ components/            # 页头、文章条目、搜索框
+│  ├─ components/            # 页头、文章条目
 │  ├─ pages/                 # 路由：首页、文章、归档、404
 │  ├─ styles/global.css      # 全站样式与配色变量
 │  └─ utils/posts.ts         # 排序、阅读时长、日期格式化
@@ -71,7 +71,7 @@ mysite/
 export const site = {
   title: 'SecLog',                 // 站点名
   tagline: "jacob's security blog",
-  description: 'all about web security', // SEO / 搜索描述
+  description: 'all about web security', // SEO 描述
   author: { name: 'Jacob', bio: '...' },
   url: 'https://jacobwyu.github.io', // 部署前必改，影响 sitemap、分享卡片、规范链接
   base: '/SecLog',                  // 项目站点路径；绑定独立域名后改回 '/'
@@ -114,7 +114,7 @@ src/content/posts/ssrf-basics.md   ->   /posts/ssrf-basics/
 ```yaml
 ---
 title: "文章标题"                # 必填
-description: "一句话摘要"         # 必填，用于列表、SEO、搜索
+description: "一句话摘要"         # 必填，用于列表和 SEO
 date: 2026-12-07                 # 必填，格式 YYYY-MM-DD
 updated: 2026-12-10              # 可选，显示“更新于”
 draft: true                      # 可选，草稿只在 pnpm dev 时可见
@@ -159,7 +159,7 @@ pnpm preview    # 本地预览构建结果（http://localhost:4321）
 pnpm check      # Astro + TypeScript 类型检查
 ```
 
-构建完成后可以跑一遍自检脚本（检查页面、搜索索引和内部链接是否正常）：
+构建完成后可以跑一遍自检脚本（检查页面和内部链接是否正常）：
 
 ```bash
 pnpm build
@@ -243,9 +243,6 @@ pnpm 11 要求 Node 22+。如果只能用 Node 18/20，请改用 pnpm 10（`npm 
 
 **Q：构建时报 `EPERM` / `net use` 失败？**
 这是当前沙箱环境限制 Vite 探测网络盘导致的，只影响本机受限环境；正常 Windows 桌面不会出现。必要时在终端里先执行 `set ASTRO_TELEMETRY_DISABLED=1`（避免 Astro 往 `%APPDATA%` 写遥测配置）。
-
-**Q：搜索为什么搜不到刚写的文章？**
-搜索索引在构建时生成（`/search.json`），开发模式下刷新即可，部署后需要重新构建。
 
 **Q：改了域名，sitemap 里还是旧链接？**
 `site.config.ts` 里的 `url` 是构建时写死的，改完必须重新 `pnpm build`。

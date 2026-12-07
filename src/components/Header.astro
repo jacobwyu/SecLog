@@ -31,12 +31,11 @@ const links = site.nav.map((item) => ({
   />
 
   <nav class="topnav" aria-label="站点导航">
-    {links.map((link) => (
+    {links.map((link, index) => (
       <>
+        {index > 0 && <span class="sep" aria-hidden="true">|</span>}
         <a href={link.href} aria-current={link.active ? 'page' : undefined}>{link.label}</a>
-        <span class="sep" aria-hidden="true">|</span>
       </>
     ))}
-    <button class="nav-link" type="button" data-search-open>SEARCH</button>
   </nav>
 </header>
