@@ -14,7 +14,8 @@ pnpm-debug.log*
 .env
 .env.*
 
-# local QA artifacts
+# local notes and QA artifacts
+.notes/
 .shots/
 
 # editor / OS
