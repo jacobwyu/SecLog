@@ -11,28 +11,23 @@ const iso = formatDate(post.data.date);
 const { minutes } = readingStats(post.body);
 ---
 
-<article class="post-row">
-  <div class="post-row__grid">
-    <time class="post-row__date" datetime={iso}>{iso}</time>
+<article class="post-item">
+  <span class="post-date">{iso}</span>
+  <a class="post-link" href={postPath(post)}>{post.data.title}</a>
+  {post.data.featured && <span class="new">NEW</span>}
 
-    <div class="post-row__main">
-      <h3 class="post-row__title">
-        {post.data.featured && <span class="pin" aria-label="置顶">★</span>}
-        <a class="post-row__title-link" href={postPath(post)}>{post.data.title}</a>
-      </h3>
-      <p class="post-row__desc">{post.data.description}</p>
-      <div class="post-row__meta">
-        {post.data.tags.length > 0 && (
-          <ul class="tags">
-            {post.data.tags.map((tag) => (
-              <li><a class="tag" href={tagPath(tag)}>{tag}</a></li>
-            ))}
-          </ul>
-        )}
-        <span class="reading-time">{minutes} 分钟</span>
-      </div>
-    </div>
+  <p class="post-desc">{post.data.description}</p>
 
-    <span class="post-row__arrow" aria-hidden="true">→</span>
-  </div>
+  <p class="post-meta">
+    {post.data.tags.length > 0 && (
+      <span>
+        标签：
+        {post.data.tags.map((tag, index) => (
+          <>{index > 0 && ' '}<a class="tag" href={tagPath(tag)}>{tag}</a></>
+        ))}
+        {' · '}
+      </span>
+    )}
+    {minutes} 分钟
+  </p>
 </article>

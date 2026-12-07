@@ -8,15 +8,14 @@ const checks = [];
 const check = (name, condition, extra = '') => checks.push({ name, ok: !!condition, extra });
 
 const index = read('index.html');
-check('首页标题', index.includes('记录 Web 安全的'));
+check('首页标题', index.includes('Table of Contents'));
 check('首页文章卡片', index.includes('SQL 注入：从判断注入点到时间盲注'));
-check('首页标签', index.includes('#SQL注入'));
+check('首页 Latest', index.includes('Latest'));
 check('首页搜索索引', index.includes('search.json'));
 
 const post = read('posts/sql-injection-from-error-to-blind/index.html');
 check('文章标题', post.includes('post-title'));
-check('目录渲染', post.includes('toc__link'));
-check('代码复制按钮', post.includes('code-copy'));
+check('文章目录框', post.includes('contents-box') && post.includes('Contents'));
 check('JSON-LD', post.includes('BlogPosting'));
 check('代码高亮', post.includes('astro-code'));
 const ids = [...post.matchAll(/<h[23][^>]*id="([^"]+)"/g)].map((m) => m[1]);
@@ -24,7 +23,7 @@ check('标题有 id', ids.length >= 4, ids.join(' | '));
 check('中文锚点', ids.some((id) => /[\u4e00-\u9fa5]/.test(id)), ids[0] ?? '');
 
 const tags = read('tags/index.html');
-check('标签页', tags.includes('#漏洞原理'));
+check('标签页', tags.includes('漏洞原理') && tags.includes('(2)'));
 
 const rss = read('rss.xml');
 check('RSS 有文章', (rss.match(/<item>/g) ?? []).length === 3);
@@ -40,7 +39,7 @@ const robots = read('robots.txt');
 check('robots 指向 sitemap', robots.includes('Sitemap: https://seclog.example.com/sitemap-index.xml'));
 
 const notFound = read('404.html');
-check('404 页面', notFound.includes('not-found__code'));
+check('404 页面', notFound.includes('File Not Found'));
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

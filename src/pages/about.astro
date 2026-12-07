@@ -4,66 +4,68 @@ import { site } from '../../site.config';
 import { withBase } from '../utils/posts';
 ---
 
-<BaseLayout title="关于" description={`关于 ${site.title} 与作者 ${site.author.name}。`}>
-  <div class="wrap">
-    <header class="page-head">
-      <p class="eyebrow">ABOUT</p>
-      <h1 class="page-title">关于这个博客</h1>
-      <p class="page-desc">一个用来存放 Web 安全笔记的地方：写清楚，才算真的学会。</p>
-    </header>
+<BaseLayout title="About" description={`关于 ${site.title} 与作者 ${site.author.name}。`}>
+  <div class="page-head">
+    <h1 class="page-title">About this site</h1>
+    <p class="page-desc">一个用来存放 Web 安全笔记的地方：写清楚，才算真的学会。</p>
+  </div>
 
-    <div class="prose prose--narrow">
-      <h2 id="who">我是谁</h2>
-      <p>
-        我是 <strong>{site.author.name}</strong>，{site.author.bio}
-        这个站点是我的公开笔记本，记录学习、靶场复现和真实项目里踩过的坑。
-      </p>
-      <p>
-        这里的文章优先讲<strong>“怎么想到的”</strong>，而不是只贴一个 payload。因为漏洞会过时，
-        排查问题的路径不会。
-      </p>
+  <div class="prose prose--narrow">
+    <h2 id="who">关于作者</h2>
+    <p>
+      我是 <strong>{site.author.name}</strong>，{site.author.bio}
+      这个站点是我的公开笔记本，记录学习、靶场复现和真实项目里踩过的坑。
+    </p>
+    <p>
+      这里的文章优先讲<strong>“怎么想到的”</strong>，而不是只贴一个 payload。因为漏洞会过时，
+      排查问题的路径不会。
+    </p>
 
-      <h2 id="what">写什么</h2>
-      <ul>
-        <li><strong>漏洞原理</strong>：SQL 注入、XSS、SSRF、越权、反序列化等常见问题的成因与边界。</li>
-        <li><strong>复现记录</strong>：在 DVWA、PortSwigger Labs 等授权环境里的完整过程与踩坑。</li>
-        <li><strong>代码审计</strong>：从入口到 sink 的追踪方法，以及常见框架的坑。</li>
-        <li><strong>防御与工程</strong>：修复方案、安全编码、CI 中的自动化检查。</li>
-      </ul>
+    <h2 id="what">写什么</h2>
+    <ul>
+      <li><strong>漏洞原理</strong>：SQL 注入、XSS、SSRF、越权、反序列化等常见问题的成因与边界。</li>
+      <li><strong>复现记录</strong>：在 DVWA、PortSwigger Labs 等授权环境里的完整过程与踩坑。</li>
+      <li><strong>代码审计</strong>：从入口到 sink 的追踪方法，以及常见框架的坑。</li>
+      <li><strong>防御与工程</strong>：修复方案、安全编码、CI 中的自动化检查。</li>
+    </ul>
 
-      <h2 id="stack">这个站怎么搭的</h2>
-      <p>
-        纯静态站点，使用 <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
-        构建：文章是 <code>src/content/posts</code> 下的 Markdown 文件，构建时生成 HTML，
-        没有数据库、没有后端，部署在任意静态托管上即可。
-      </p>
-      <p>
-        站内提供 RSS、标签、归档和本地搜索；代码高亮在构建时完成，页面几乎不依赖 JavaScript。
-      </p>
+    <h2 id="stack">关于本站</h2>
+    <p>
+      这是一个纯静态站点，使用 <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+      构建：文章是 <code>src/content/posts</code> 下的 Markdown 文件，构建时生成 HTML，
+      没有数据库、没有后端、也没有访问统计脚本。
+    </p>
+    <p>
+      页面不使用 Cookie，不加载第三方字体和统计代码。版式刻意做得像 1990s-2000s 的个人知识库：
+      衬线正文、蓝色下划线链接、细横线和米色纸纹，算是向那个年代的个人网站致敬。
+    </p>
+    <p>
+      站内提供 <a href={withBase('/rss.xml')}>RSS</a>、标签、归档和纯前端搜索；
+      代码高亮在构建时完成，页面几乎不依赖 JavaScript。
+    </p>
 
-      <h2 id="contact">联系</h2>
-      <p>
-        有问题或想交流，可以通过
-        <a href={withBase('/rss.xml')}>RSS</a> 订阅更新，或者在
-        <a href={site.socials[0]?.href ?? 'https://github.com/'} target="_blank" rel="noopener noreferrer">GitHub</a>
-        上找到我。如果是文章里的技术错误，欢迎直接指出。
-      </p>
+    <h2 id="contact">联系</h2>
+    <p>
+      有问题或想交流，可以通过
+      <a href={withBase('/rss.xml')}>RSS</a> 订阅更新，或者在
+      <a href={site.socials[0]?.href ?? 'https://github.com/'} target="_blank" rel="noopener noreferrer">GitHub</a>
+      上找到我。如果是文章里的技术错误，欢迎直接指出。
+    </p>
 
-      <h2 id="disclaimer">免责声明</h2>
-      <p>
-        本站所有内容仅用于<strong>安全学习、授权测试与防御研究</strong>。请勿将文中技术用于任何未授权的系统；
-        因滥用造成的后果由使用者自行承担。看到任何真实目标之前，先确认你手里有书面授权。
-      </p>
+    <h2 id="disclaimer">免责声明</h2>
+    <p>
+      本站所有内容仅用于<strong>安全学习、授权测试与防御研究</strong>。请勿将文中技术用于任何未授权的系统；
+      因滥用造成的后果由使用者自行承担。看到任何真实目标之前，先确认你手里有书面授权。
+    </p>
 
-      <hr />
+    <hr />
 
-      <p>
-        除非特别说明，本站文章采用
-        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener noreferrer">
-          {site.license}
-        </a>
-        许可协议：转载请注明作者与出处，禁止商业使用，衍生作品需相同方式共享。
-      </p>
-    </div>
+    <p>
+      除非特别说明，本站文章采用
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener noreferrer">
+        {site.license}
+      </a>
+      许可协议：转载请注明作者与出处，禁止商业使用，衍生作品需相同方式共享。
+    </p>
   </div>
 </BaseLayout>

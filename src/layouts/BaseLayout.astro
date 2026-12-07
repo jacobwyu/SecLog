@@ -21,16 +21,16 @@ const {
   noindex = false,
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.tagline}`;
+const pageTitle = title ? `${title} - ${site.title}` : `${site.title} - ${site.tagline}`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
 const ogImage = new URL(image, Astro.site ?? Astro.url).href;
 const year = new Date().getFullYear();
-const copyright =
-  year > site.startYear ? `${site.startYear}–${year}` : `${site.startYear}`;
+const copyright = year > site.startYear ? `${site.startYear}-${year}` : `${site.startYear}`;
+const updated = new Date().toISOString().slice(0, 10);
 ---
 
 <!doctype html>
-<html lang={site.lang} data-theme="light">
+<html lang={site.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,59 +55,56 @@ const copyright =
 
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS`} href={withBase('/rss.xml')} />
-    <meta name="theme-color" content="#f7f6f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0e10" media="(prefers-color-scheme: dark)" />
 
-    <script is:inline>
-      (() => {
-        try {
-          const saved = localStorage.getItem('theme');
-          const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        } catch {
-          document.documentElement.dataset.theme = 'light';
-        }
-      })();
-    </script>
     <slot name="head" />
   </head>
 
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
-    <Header />
-    <main id="main">
-      <slot />
-    </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="site-footer__grid">
-          <div class="site-footer__brand">
-            <span class="site-footer__title">{site.title}.</span>
-            <span>{site.author.name} · {site.tagline}</span>
-          </div>
-          <div class="site-footer__links">
-            {site.nav.map((item) => (
-              <a href={withBase(item.href)}>{item.label}</a>
+    <div class="page">
+      <Header />
+      <hr />
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <hr />
+        <p class="links">
+          <a href={withBase('/')}>Articles</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href={withBase('/archive/')}>Archive</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href={withBase('/tags/')}>Topics</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href={withBase('/about/')}>About</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href={withBase('/rss.xml')}>RSS</a>
+          {site.socials
+            .filter((item) => item.label !== 'RSS')
+            .map((item) => (
+              <>
+                <span class="sep" aria-hidden="true">|</span>
+                <a href={item.href} rel="noopener noreferrer">{item.label}</a>
+              </>
             ))}
-            {site.socials.map((item) => (
-              <a href={withBase(item.href)} rel="noopener noreferrer">{item.label}</a>
-            ))}
-          </div>
-        </div>
-        <div class="site-footer__bottom">
-          <span>© {copyright} {site.author.name} · 内容采用 {site.license} 许可</span>
-          <span>Built with Astro · 仅用于授权测试与学习</span>
-        </div>
-      </div>
-    </footer>
+        </p>
+        <p>本站不使用 Cookie、不做访问统计、没有广告。Period.</p>
+        <p>
+          © {copyright} {site.author.name} · 内容采用 {site.license} 许可 ·
+          Last updated: {updated}
+        </p>
+      </footer>
+    </div>
 
     <SearchDialog />
 
     <script>
-      // 代码块复制按钮：对每篇文章里的 pre 追加，不侵入 Markdown 源文件
-      const copyLabel = '复制';
-      const copiedLabel = '已复制';
+      // 代码块复制按钮
+      const copyLabel = 'copy';
+      const copiedLabel = 'copied!';
 
       document.querySelectorAll<HTMLElement>('.prose pre').forEach((pre) => {
         const button = document.createElement('button');
@@ -141,7 +138,7 @@ const copyright =
         pre.appendChild(button);
       });
 
-      // 正文里的外链统一新窗口打开，并补上安全的 rel
+      // 外部链接新窗口打开
       document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="http"]').forEach((link) => {
         if (link.origin === window.location.origin) return;
         link.target = '_blank';

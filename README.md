@@ -3,14 +3,13 @@
 一个可以直接使用的个人安全博客：Markdown 写文章，构建成纯静态 HTML，免费托管，不需要服务器和数据库。
 
 - **技术栈**：Astro 5 + Markdown + 原生 CSS，零前端框架
-- **已包含**：文章列表、文章详情、标签、归档、关于、404、RSS、sitemap、站内搜索、深色模式、代码复制、文章目录、阅读进度
+- **风格**：1990s-2000s 美式个人知识库排版——米色纸纹、Times/宋体正文、蓝色下划线链接、细横线、右侧 Latest 栏
+- **已包含**：文章列表、文章详情、标签、归档、关于、404、RSS、sitemap、站内搜索、文章目录、代码复制
 - **构建产物**：`dist/` 目录下的纯静态文件，可部署到任意静态托管
 
 ## 预览
 
-| 浅色 | 深色 |
-| --- | --- |
-| ![浅色主题](docs/preview-light.png) | ![深色主题](docs/preview-dark.png) |
+![桌面端](docs/preview-desktop.png)
 
 <p align="center">
   <img src="docs/preview-mobile.png" width="320" alt="移动端效果" />
@@ -48,14 +47,16 @@ mysite/
 │  ├─ content/posts/         # ★ 文章目录，一个 .md 就是一篇
 │  ├─ content.config.ts      # 文章 frontmatter 的字段校验
 │  ├─ layouts/               # 页面骨架
-│  ├─ components/            # 页头、文章卡片、搜索框
+│  ├─ components/            # 页头、文章条目、搜索框
 │  ├─ pages/                 # 路由：首页、文章、标签、归档、关于、404
 │  ├─ styles/global.css      # 全站样式与配色变量
 │  └─ utils/posts.ts         # 排序、阅读时长、标签统计
 ├─ public/                   # 原样拷贝的静态资源（favicon、og.png、图片）
 ├─ scripts/
 │  ├─ new-post.mjs           # 新建文章脚手架
-│  └─ make-og.py             # 重新生成分享图（可选，需要 Pillow）
+│  ├─ check-build.mjs        # 构建产物自检
+│  ├─ make-og.py             # 重新生成分享图（可选，需要 Pillow）
+│  └─ make-terminal.py       # 重新生成页头终端小图（可选）
 └─ dist/                     # 构建结果（git 已忽略）
 ```
 
@@ -86,6 +87,7 @@ export const site = {
 | 关于页 | `src/pages/about.astro` |
 | 配色、字号、间距 | `src/styles/global.css` 顶部的 `:root` 变量 |
 | 分享图 | 替换 `public/og.png`（1200×630） |
+| 页头小图 | 替换 `public/terminal.png`（320×200） |
 | 网站图标 | 替换 `public/favicon.svg` |
 | 页脚版权 | `src/layouts/BaseLayout.astro` |
 
@@ -228,7 +230,7 @@ HTTPS 用 `certbot --nginx` 或 Caddy 一行配置即可。国内服务器绑域
 - 域名在托管平台里绑定，按提示加 DNS 记录即可；
 - Vercel / Cloudflare / GitHub Pages 都自动签发 HTTPS 证书；
 - 仓库带了 `public/_headers`（Cloudflare Pages / Netlify 会识别），默认加了 `nosniff`、`Referrer-Policy`、`X-Frame-Options` 等；
-- 想上更严格的 CSP，注意本站有一段内联的主题切换脚本，需要把脚本外置或加 hash，否则要保留 `'unsafe-inline'`。
+- 想上更严格的 CSP，可以放心用 `script-src 'self'`：页面里没有内联的可执行脚本。
 
 ## 8. 常见问题
 

@@ -6,7 +6,7 @@ export const site = {
   /** 站点名，显示在浏览器标题、页头和页脚 */
   title: 'SecLog',
   /** 站点副标题 / Slogan */
-  tagline: '一个 Web 安全研究者的笔记与复盘',
+  tagline: 'A Web Security Notebook · 漏洞原理、复现与防御',
   /** 站点描述，用于 SEO 与 RSS */
   description:
     'Web 安全学习笔记：漏洞原理、复现过程、代码审计与防御思路。记录每一次从现象到根因的推演。',
@@ -23,14 +23,12 @@ export const site = {
   lang: 'zh-CN',
   /** 建站年份，用于页脚版权区间 */
   startYear: 2026,
-  /** 首页展示的方向标签 */
-  focus: ['Web 渗透', '代码审计', '漏洞复现', '防御建设'],
   /** 导航 */
   nav: [
-    { label: '文章', href: '/' },
-    { label: '归档', href: '/archive/' },
-    { label: '标签', href: '/tags/' },
-    { label: '关于', href: '/about/' },
+    { label: 'Articles', href: '/' },
+    { label: 'Archive', href: '/archive/' },
+    { label: 'Topics', href: '/tags/' },
+    { label: 'About', href: '/about/' },
   ],
   /** 社交链接，不需要的删掉即可 */
   socials: [

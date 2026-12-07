@@ -19,18 +19,15 @@ interface Props {
 const { name, posts } = Astro.props;
 ---
 
-<BaseLayout title={`标签：${name}`} description={`与 ${name} 相关的文章，共 ${posts.length} 篇。`}>
-  <div class="wrap">
-    <header class="page-head">
-      <p class="eyebrow">TOPIC / {name}</p>
-      <h1 class="page-title">#{name}</h1>
-      <p class="page-desc">共 {posts.length} 篇文章。</p>
-    </header>
-
-    <ul class="post-list">
-      {posts.map((post) => (
-        <li><PostCard post={post} /></li>
-      ))}
-    </ul>
+<BaseLayout title={`Topic: ${name}`} description={`与 ${name} 相关的文章，共 ${posts.length} 篇。`}>
+  <div class="page-head">
+    <h1 class="page-title">{name}</h1>
+    <p class="page-desc">共 {posts.length} 篇文章。</p>
   </div>
+
+  <ul class="post-index">
+    {posts.map((post) => (
+      <li><PostCard post={post} /></li>
+    ))}
+  </ul>
 </BaseLayout>

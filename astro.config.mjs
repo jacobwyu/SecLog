@@ -11,14 +11,9 @@ export default defineConfig({
       filter: (page) => !page.includes('/404'),
     }),
   ],
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'hover',
-  },
   markdown: {
     shikiConfig: {
-      theme: 'github-dark-dimmed',
-      wrap: true,
+      theme: 'github-light',
     },
   },
 });
