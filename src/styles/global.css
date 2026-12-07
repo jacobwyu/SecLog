@@ -1,22 +1,31 @@
 /* ==========================================================================
    SecLog — 老派个人站样式（致敬 1990s-2000s 美式技术网站）
-   原则：Times/宋体、蓝色下划线链接、细线分隔、米色纸纹、无圆角无阴影
+   原则：Times/宋体、蓝色下划线链接、细线分隔、深棕纸纹、无圆角无阴影
    ========================================================================== */
 
 :root {
-  --bg: #f7f2e6;
-  --ink: #111111;
-  --muted: #4a4a4a;
-  --faint: #777777;
-  --link: #0000ee;
-  --visited: #551a8b;
-  --hover: #cc0000;
-  --green: #0a6b5a;
-  --tag-green: #0a7a2f;
-  --rule: #999999;
-  --rule-light: #cccccc;
-  --box: #f3efe2;
-  --note: #ffffdd;
+  --bg: #2b1e14;
+  --bg-soft: #35261a;
+  --ink: #e9dbc8;
+  --strong: #f6ead8;
+  --muted: #c3b096;
+  --faint: #9d8870;
+  --link: #9cc8ff;
+  --visited: #cba6e8;
+  --hover: #ffd27a;
+  --title: #dda85f;
+  --tag-green: #aacb8c;
+  --rule: #6f5a44;
+  --rule-light: #56432f;
+  --box: #3a2a1d;
+  --note: #4b3a1c;
+  --note-ink: #f2e4c9;
+  --paper: #f2e7d3;
+  --paper-head: #e6d8c0;
+  --paper-ink: #1d1712;
+  --paper-muted: #6b5944;
+  --paper-border: #a08a6d;
+  --th: #4a3826;
 
   --serif: "Times New Roman", Times, "Songti SC", "Noto Serif CJK SC", SimSun,
     "宋体", serif;
@@ -40,13 +49,23 @@ body {
   background-color: var(--bg);
   /* 旧式纸张底纹：很淡的斑点，不抢正文 */
   background-image:
-    radial-gradient(circle at 24% 28%, rgba(150, 128, 88, 0.09) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 72% 66%, rgba(150, 128, 88, 0.07) 0 2px, transparent 2.5px);
+    radial-gradient(circle at 24% 28%, rgba(226, 196, 152, 0.055) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 72% 66%, rgba(226, 196, 152, 0.04) 0 2px, transparent 2.5px);
   background-size: 72px 72px, 108px 108px;
   font-family: var(--serif);
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #5a432c;
+  color: #f6ead8;
+}
+
+:focus-visible {
+  outline: 1px dotted var(--hover);
+  outline-offset: 2px;
 }
 
 .page {
@@ -131,8 +150,9 @@ small,
   position: absolute;
   left: -9999px;
   top: 0;
-  background: #fff;
-  border: 1px solid #000;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-border);
   padding: 4px 8px;
   z-index: 10;
 }
@@ -157,12 +177,12 @@ small,
   font-size: 34px;
   line-height: 1.1;
   letter-spacing: -0.3px;
-  color: var(--green);
+  color: var(--title);
 }
 
 .site-title a,
 .site-title a:visited {
-  color: var(--green);
+  color: var(--title);
   text-decoration: none;
 }
 
@@ -174,15 +194,17 @@ small,
 .site-tagline {
   margin: 2px 0 10px;
   font-size: 14px;
-  color: #222;
+  color: var(--muted);
 }
 
-.site-badge {
+.site-portrait {
   display: block;
-  width: 160px;
-  height: 100px;
-  margin: 0 auto 8px;
-  border: 0;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 10px;
+  padding: 2px;
+  border: 1px solid var(--paper-border);
+  background: var(--bg-soft);
 }
 
 .topnav {
@@ -201,7 +223,7 @@ small,
 }
 
 .topnav .sep {
-  color: #000;
+  color: var(--faint);
   margin: 0 4px;
 }
 
@@ -271,7 +293,7 @@ small,
 .post-item {
   margin: 0 0 14px;
   padding: 0 0 10px;
-  border-bottom: 1px dotted #b5ad98;
+  border-bottom: 1px dotted #5f4a34;
 }
 
 .post-item:last-child {
@@ -292,7 +314,7 @@ small,
 .post-item .post-desc {
   margin: 3px 0 3px;
   font-size: 14px;
-  color: #333;
+  color: var(--muted);
 }
 
 .post-item .post-meta {
@@ -353,14 +375,14 @@ small,
 .side-note {
   font-size: 13px;
   line-height: 1.5;
-  color: #333;
+  color: var(--muted);
 }
 
 .new {
   font-family: var(--sans);
   font-size: 11px;
   font-weight: bold;
-  color: #cc0000;
+  color: #ff9b6a;
   vertical-align: super;
   letter-spacing: 0.02em;
 }
@@ -380,7 +402,7 @@ small,
 .page-desc {
   margin: 0;
   font-size: 14px;
-  color: #333;
+  color: var(--muted);
 }
 
 .year {
@@ -505,8 +527,9 @@ small,
 }
 
 .notice {
-  border: 1px solid var(--rule);
+  border: 1px solid #8a703a;
   background: var(--note);
+  color: var(--note-ink);
   padding: 7px 9px;
   font-size: 12px;
   line-height: 1.5;
@@ -592,7 +615,7 @@ small,
 }
 
 .prose li::marker {
-  color: #333;
+  color: var(--muted);
 }
 
 .prose blockquote {
@@ -600,7 +623,7 @@ small,
   padding: 6px 10px;
   border-left: 3px solid var(--rule);
   background: var(--box);
-  color: #222;
+  color: var(--ink);
 }
 
 .prose blockquote p:last-child {
@@ -613,8 +636,9 @@ small,
 
 .prose :not(pre) > code {
   padding: 0 3px;
-  border: 1px solid #ddd5c2;
-  background: #f1ecdf;
+  border: 1px solid var(--paper-border);
+  background: var(--paper);
+  color: var(--paper-ink);
   font-family: var(--mono);
   font-size: 13px;
 }
@@ -623,15 +647,29 @@ small,
   position: relative;
   margin: 12px 0;
   padding: 10px 12px;
-  border: 1px solid var(--rule);
-  background: #f6f6f4 !important;
-  color: #111;
+  border: 1px solid var(--paper-border);
+  background: var(--paper) !important;
+  color: var(--paper-ink);
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1.45;
   overflow-x: auto;
   white-space: pre;
   tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--paper-border) var(--paper-head);
+}
+
+.prose pre::-webkit-scrollbar {
+  height: 9px;
+}
+
+.prose pre::-webkit-scrollbar-track {
+  background: var(--paper-head);
+}
+
+.prose pre::-webkit-scrollbar-thumb {
+  background: var(--paper-border);
 }
 
 .prose pre code {
@@ -650,7 +688,7 @@ small,
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #666;
+  color: var(--paper-muted);
 }
 
 .code-copy {
@@ -658,16 +696,16 @@ small,
   top: 5px;
   right: 5px;
   padding: 0 4px;
-  border: 1px outset #bbb;
-  background: #e9e9e9;
-  color: #222;
+  border: 1px outset #c8b696;
+  background: var(--paper-head);
+  color: var(--paper-ink);
   font-family: var(--mono);
   font-size: 11px;
   cursor: pointer;
 }
 
 .code-copy.is-copied {
-  color: #006600;
+  color: #2f6b1f;
 }
 
 .prose table {
@@ -685,7 +723,8 @@ small,
 }
 
 .prose th {
-  background: #e9e3d3;
+  background: var(--th);
+  color: var(--ink);
   font-family: var(--sans);
   font-size: 13px;
 }
@@ -705,10 +744,10 @@ small,
   width: 560px;
   max-width: calc(100% - 28px);
   padding: 0;
-  border: 2px solid #333;
+  border: 2px solid #c8b391;
   border-radius: 0;
-  background: #fff;
-  color: #111;
+  background: var(--paper);
+  color: var(--paper-ink);
   font-family: var(--serif);
 }
 
@@ -731,8 +770,8 @@ body:has(.search-dialog[open])::after {
   align-items: center;
   gap: 6px;
   padding: 6px 8px;
-  border-bottom: 1px solid var(--rule);
-  background: var(--box);
+  border-bottom: 1px solid var(--paper-border);
+  background: var(--paper-head);
 }
 
 .search-dialog__head svg {
@@ -744,21 +783,23 @@ body:has(.search-dialog[open])::after {
 .search-dialog__input {
   flex: 1;
   min-width: 0;
-  border: 1px solid #666;
-  background: #fff;
+  border: 1px solid #8a7355;
+  background: #fffaf0;
+  color: var(--paper-ink);
   padding: 2px 4px;
   font-family: var(--serif);
   font-size: 14px;
 }
 
 .search-dialog__input:focus {
-  outline: 1px dotted #000;
+  outline: 1px dotted #8a6b3f;
 }
 
 .search-dialog__esc {
   padding: 0 5px;
-  border: 1px outset #bbb;
-  background: #e9e9e9;
+  border: 1px outset #c8b696;
+  background: var(--paper-head);
+  color: var(--paper-ink);
   font-family: var(--sans);
   font-size: 11px;
   cursor: pointer;
@@ -773,7 +814,7 @@ body:has(.search-dialog[open])::after {
 .search-result {
   display: block;
   padding: 5px 3px;
-  border-bottom: 1px dotted #bbb;
+  border-bottom: 1px dotted #c9b697;
   text-decoration: none;
 }
 
@@ -783,7 +824,7 @@ body:has(.search-dialog[open])::after {
 
 .search-result.is-active,
 .search-result:hover {
-  background: #ffffcc;
+  background: #f7e8b8;
 }
 
 .search-result__title {
@@ -792,43 +833,44 @@ body:has(.search-dialog[open])::after {
 }
 
 .search-result__title mark {
-  background: #ffff99;
-  color: #000;
+  background: #f3df8f;
+  color: #1d1712;
 }
 
 .search-result__desc {
   display: block;
   font-size: 12px;
-  color: #555;
+  color: #6b5944;
 }
 
 .search-result__date {
   float: right;
   font-family: var(--mono);
   font-size: 11px;
-  color: #666;
+  color: #7a674f;
 }
 
 .search-empty {
   padding: 16px 4px;
   text-align: center;
-  color: var(--muted);
+  color: #6b5944;
   font-size: 13px;
 }
 
 .search-dialog__foot {
   padding: 4px 8px;
-  border-top: 1px solid var(--rule);
-  background: var(--box);
+  border-top: 1px solid var(--paper-border);
+  background: var(--paper-head);
   font-size: 11px;
-  color: #555;
+  color: #6b5944;
 }
 
 .search-dialog__foot kbd {
   font-family: var(--mono);
-  border: 1px solid #999;
+  border: 1px solid var(--paper-border);
   padding: 0 3px;
-  background: #fff;
+  background: #fffaf0;
+  color: var(--paper-ink);
 }
 
 /* --------------------------------------------------------------------------
@@ -838,7 +880,7 @@ body:has(.search-dialog[open])::after {
   margin-top: 30px;
   text-align: center;
   font-size: 13px;
-  color: #333;
+  color: var(--muted);
 }
 
 .site-footer p {
@@ -864,7 +906,7 @@ body:has(.search-dialog[open])::after {
   font-family: var(--mono);
   font-size: 64px;
   line-height: 1;
-  color: #222;
+  color: var(--title);
 }
 
 .not-found p {
@@ -899,9 +941,9 @@ body:has(.search-dialog[open])::after {
     display: none;
   }
 
-  .site-badge {
-    width: 140px;
-    height: 87px;
+  .site-portrait {
+    width: 136px;
+    height: 136px;
   }
 
   .home-grid,
@@ -947,6 +989,7 @@ body:has(.search-dialog[open])::after {
 @media print {
   body {
     background: #fff;
+    color: #000;
   }
 
   .masthead .topnav,
@@ -971,5 +1014,6 @@ body:has(.search-dialog[open])::after {
   .prose pre {
     border: 1px solid #999;
     background: #f6f6f6 !important;
+    color: #000;
   }
 }

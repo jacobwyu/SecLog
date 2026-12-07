@@ -25,11 +25,11 @@ const links = site.nav.map((item) => ({
   <p class="site-tagline">{site.tagline}</p>
 
   <img
-    class="site-badge"
-    src={withBase('/terminal.png')}
-    width="160"
-    height="100"
-    alt="SecLog 终端"
+    class="site-portrait"
+    src={withBase('/portrait.jpg')}
+    width="150"
+    height="150"
+    alt={`${site.author.name} 的照片`}
   />
 
   <nav class="topnav" aria-label="站点导航">

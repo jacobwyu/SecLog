@@ -5,12 +5,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
-BG = (247, 242, 230)
-INK = (17, 17, 17)
-MUTED = (74, 74, 74)
-GREEN = (10, 107, 90)
-RULE = (153, 153, 153)
-DOT = (150, 128, 88, 22)
+BG = (43, 30, 20)
+INK = (233, 219, 200)
+MUTED = (195, 176, 150)
+TITLE = (221, 168, 95)
+RULE = (111, 90, 68)
+DOT = (226, 196, 152, 20)
 
 FONT_CN = "C:/Windows/Fonts/msyhbd.ttc"
 FONT_CN_REG = "C:/Windows/Fonts/msyh.ttc"
@@ -32,7 +32,7 @@ for y in range(0, H, 36):
             draw.ellipse([x, y, x + 2, y + 2], fill=DOT)
 
 # 页头
-draw.text((W // 2, 58), "SecLog", font=ImageFont.truetype(FONT_SANS_ITALIC, 58), fill=GREEN, anchor="ma")
+draw.text((W // 2, 58), "SecLog", font=ImageFont.truetype(FONT_SANS_ITALIC, 58), fill=TITLE, anchor="ma")
 draw.text(
     (W // 2, 132),
     "A Web Security Notebook",
@@ -58,10 +58,10 @@ draw.text(
     fill=MUTED,
 )
 
-# 右侧终端截图
-terminal = Image.open(root / "public" / "terminal.png").resize((288, 180), Image.LANCZOS)
-img.paste(terminal, (830, 250))
-draw.rectangle([830, 250, 830 + 287, 250 + 179], outline=(120, 120, 120), width=1)
+# 右侧人像
+portrait = Image.open(root / "public" / "portrait.jpg").resize((190, 190), Image.LANCZOS)
+img.paste(portrait, (835, 240))
+draw.rectangle([835, 240, 835 + 189, 240 + 189], outline=(160, 138, 109), width=1)
 
 # 页脚
 draw.line([(70, 532), (W - 70, 532)], fill=RULE, width=1)

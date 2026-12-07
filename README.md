@@ -3,7 +3,7 @@
 一个可以直接使用的个人安全博客：Markdown 写文章，构建成纯静态 HTML，免费托管，不需要服务器和数据库。
 
 - **技术栈**：Astro 5 + Markdown + 原生 CSS，零前端框架
-- **风格**：1990s-2000s 美式个人知识库排版——米色纸纹、Times/宋体正文、蓝色下划线链接、细横线、右侧 Latest 栏
+- **风格**：1990s-2000s 美式个人知识库排版——深棕纸纹、Times/宋体正文、蓝色下划线链接、细横线、右侧 Latest 栏
 - **已包含**：文章列表、文章详情、标签、归档、关于、404、RSS、sitemap、站内搜索、文章目录、代码复制
 - **构建产物**：`dist/` 目录下的纯静态文件，可部署到任意静态托管
 
@@ -54,9 +54,8 @@ mysite/
 ├─ public/                   # 原样拷贝的静态资源（favicon、og.png、图片）
 ├─ scripts/
 │  ├─ new-post.mjs           # 新建文章脚手架
-│  ├─ check-build.mjs        # 构建产物自检
 │  ├─ make-og.py             # 重新生成分享图（可选，需要 Pillow）
-│  └─ make-terminal.py       # 重新生成页头终端小图（可选）
+│  └─ check-build.mjs        # 构建产物自检
 └─ dist/                     # 构建结果（git 已忽略）
 ```
 
@@ -87,7 +86,7 @@ export const site = {
 | 关于页 | `src/pages/about.astro` |
 | 配色、字号、间距 | `src/styles/global.css` 顶部的 `:root` 变量 |
 | 分享图 | 替换 `public/og.png`（1200×630） |
-| 页头小图 | 替换 `public/terminal.png`（320×200） |
+| 页头头像 | 替换 `public/portrait.jpg`（正方形） |
 | 网站图标 | 替换 `public/favicon.svg` |
 | 页脚版权 | `src/layouts/BaseLayout.astro` |
 
