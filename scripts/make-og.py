@@ -53,7 +53,7 @@ draw.text(
 )
 draw.text(
     (84, 436),
-    "seclog.example.com",
+    "jacobwyu.github.io/SecLog",
     font=ImageFont.truetype(FONT_MONO, 20),
     fill=MUTED,
 )

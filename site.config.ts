@@ -15,9 +15,9 @@ export const site = {
     bio: 'Web 安全研究者，关注注入、越权、SSRF 与业务逻辑漏洞。',
   },
   /** 正式域名，部署前替换；结尾不要带斜杠 */
-  url: 'https://seclog.example.com',
+  url: 'https://jacobwyu.github.io',
   /** 部署在子路径时改成 '/blog' 这样的值，根域名保持 '/' */
-  base: '/',
+  base: '/SecLog',
   /** 语言 */
   lang: 'zh-CN',
   /** 建站年份，用于页脚版权区间 */
