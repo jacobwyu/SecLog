@@ -36,12 +36,16 @@ const latest = posts.slice(0, 6);
     <aside class="home-side" aria-label="侧栏">
       <h2>Latest</h2>
       <div class="latest">
-        {latest.map((post) => (
-          <p>
-            <span class="cat">{formatDate(post.data.date)}</span>:
-            <a href={withBase(`/posts/${post.id}/`)}>{post.data.title}</a>
-          </p>
-        ))}
+        {latest.length > 0 ? (
+          latest.map((post) => (
+            <p>
+              <span class="cat">{formatDate(post.data.date)}</span>:
+              <a href={withBase(`/posts/${post.id}/`)}>{post.data.title}</a>
+            </p>
+          ))
+        ) : (
+          <p>暂无更新。</p>
+        )}
       </div>
     </aside>
   </div>

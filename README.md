@@ -2,6 +2,8 @@
 
 **线上地址**：<https://jacobwyu.github.io/SecLog/>
 
+> 日常发文章、传图片、回滚、绑域名的具体步骤：见 [docs/OPERATIONS.md](docs/OPERATIONS.md)。
+
 一个可以直接使用的个人安全博客：Markdown 写文章，构建成纯静态 HTML，免费托管，不需要服务器和数据库。
 
 - **技术栈**：Astro 5 + Markdown + 原生 CSS，零前端框架
